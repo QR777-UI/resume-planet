@@ -1,0 +1,15 @@
+.env
+data/resume_draft.json
+data/resume_draft.tmp
+*.pyc
+__pycache__/
+.pytest_cache/
+node_modules/
+.pnpm-store/
+web/.next/
+web/.tmp-tests/
+tmp/
+outputs/
+.DS_Store
+Thumbs.db
+

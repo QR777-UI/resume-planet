@@ -1,0 +1,48 @@
+export type Profile={
+  name:string;
+  contact:string;
+  targetRole:string;
+  education:string;
+  experience:string;
+  project:string;
+  skills:string;
+  photoDataUrl:string;
+  photoX:number;
+  photoY:number;
+  photoZoom:number;
+};
+export type InputMode="interview"|"form"|"upload";
+export type Step="profile"|"resume"|"jd"|"export";
+export type ResumeVariant="base"|"tailored";
+export type FactItem={id:string;section:string;text:string;source:string;status:"confirmed"};
+export type JdMatch={jd_requirement?:string;user_evidence?:string;score?:number;assessment?:string};
+export type JdAnalysis={
+  basic_info?:{job_title?:string;company?:string;industry?:string;company_size?:string;funding_stage?:string;location?:string;salary?:string};
+  responsibilities?:string[];
+  requirements?:string[];
+  matches?:JdMatch[];
+  hard_gaps?:Array<{requirement?:string;reason?:string;impact?:string}>;
+  unverified?:Array<{requirement?:string;question?:string}>;
+  highlights?:Array<{highlight?:string;evidence?:string;value?:string}>;
+  strategies?:Array<{priority?:number;target?:string;resume_wording?:string;note?:string}>;
+  risks?:Array<{risk?:string;evidence?:string;level?:string}>;
+  overall_score?:number;
+  recommendation?:{decision?:string;reason?:string;expectation?:string};
+};
+export type JdEvidenceTurn={question:string;answer:string};
+export type JdEvidenceSession={status:"pending"|"in_progress"|"resolved"|"insufficient"|"later";turns:JdEvidenceTurn[];nextQuestion?:string;summary?:string;reason?:string;followUpCount:number};
+export type JdEvidenceInterviewResult={status:"resolved"|"follow_up"|"insufficient"|"later";follow_up_question:string;summary:string;reason:string};
+export type AgentAudit={
+  status:string;
+  summary:string;
+  supported_inferences?:Array<{expression?:string;evidence?:string;reason?:string}>;
+  unsupported_claims?:string[];
+  corrections?:Array<{before?:string;after?:string;reason?:string;evidence?:string;category?:"wording"|"new_fact";risk_level?:"yellow"|"red"}>;
+};
+export type AgentTrace={stage:string;status:string;detail:string};
+export type TailorResult={resume:string;audited_resume?:string;score:number;keywords:string[];matched:string[];missing:string[];audit:AgentAudit;agent_trace:AgentTrace[]};
+export type LocalRevisionResult={target_kind:"section"|"entry";target_label:string;original_text:string;revised_text:string;safe_text:string;summary:string;changes:string[];audit:AgentAudit};
+export type ResumeLayoutMetrics={actual_height:number;one_page_height:number};
+export type ResumeQualityCheck={id:string;label:string;status:"pass"|"warning"|"error"|"info";message:string;suggestion?:string};
+export type ResumeQualityResult={score:number;status:"passed"|"warning"|"error";summary:string;checks:ResumeQualityCheck[];keywords:{coverage:number|null;matched:string[];missing:string[]};layout:{estimated_pages:number;actual_height:number;one_page_height:number}};
+export const emptyProfile:Profile={name:"",contact:"",targetRole:"",education:"",experience:"",project:"",skills:"",photoDataUrl:"",photoX:50,photoY:50,photoZoom:1};
